@@ -1,0 +1,16 @@
+Здравствуйте!
+
+Чек по вашему заказу{% if order_number %} № {{ order_number }}{% endif %} сформирован.
+
+Товары:
+{% for item in items %}
+  {{ loop.index }}. {{ item.name }}{% if item.quantity > 1 %} ({{ item.quantity }} × {{ item.amount | money }}){% endif %} — {{ item.total | money }}
+{% endfor %}
+
+Итого: {{ total | money }}
+
+Открыть чек: {{ print_url }}
+{% if attachment_note %}
+
+{{ attachment_note }}
+{% endif %}
